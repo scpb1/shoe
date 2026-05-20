@@ -1,7 +1,7 @@
 ﻿using Npgsql;
 using System.Data;
 
-namespace shoeshop
+namespace shoeshop.Services
 {
     public static class DatabaseManager
     {

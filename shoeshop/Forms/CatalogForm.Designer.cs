@@ -43,6 +43,7 @@
             button2 = new Button();
             button3 = new Button();
             button4 = new Button();
+            flowLayoutPanel1 = new FlowLayoutPanel();
             tableLayoutPanelMain.SuspendLayout();
             tableLayoutPanel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
@@ -57,6 +58,7 @@
             tableLayoutPanelMain.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
             tableLayoutPanelMain.Controls.Add(tableLayoutPanel1, 0, 0);
             tableLayoutPanelMain.Controls.Add(panel1, 0, 2);
+            tableLayoutPanelMain.Controls.Add(flowLayoutPanel1, 0, 4);
             tableLayoutPanelMain.Dock = DockStyle.Fill;
             tableLayoutPanelMain.Location = new Point(0, 0);
             tableLayoutPanelMain.Margin = new Padding(0);
@@ -258,6 +260,17 @@
             button4.Text = "Удалить товар";
             button4.UseVisualStyleBackColor = false;
             // 
+            // flowLayoutPanel1
+            // 
+            flowLayoutPanel1.AutoScroll = true;
+            flowLayoutPanel1.Dock = DockStyle.Fill;
+            flowLayoutPanel1.FlowDirection = FlowDirection.TopDown;
+            flowLayoutPanel1.Location = new Point(3, 183);
+            flowLayoutPanel1.Name = "flowLayoutPanel1";
+            flowLayoutPanel1.Size = new Size(1198, 375);
+            flowLayoutPanel1.TabIndex = 2;
+            flowLayoutPanel1.WrapContents = false;
+            // 
             // CatalogForm
             // 
             AutoScaleDimensions = new SizeF(10F, 21F);
@@ -299,5 +312,6 @@
         private Button button2;
         private Button button3;
         private Button button4;
+        private FlowLayoutPanel flowLayoutPanel1;
     }
 }
