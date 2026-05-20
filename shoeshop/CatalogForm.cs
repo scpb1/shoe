@@ -5,6 +5,7 @@ namespace shoeshop
         public CatalogForm()
         {
             InitializeComponent();
+            var a = 1 + 1;
         }
     }
 }
