@@ -36,9 +36,9 @@
             button1 = new Button();
             panel1 = new Panel();
             tableLayoutPanel2 = new TableLayoutPanel();
-            textBox1 = new TextBox();
-            comboBox2 = new ComboBox();
-            comboBox1 = new ComboBox();
+            textBoxSearch = new TextBox();
+            comboBoxFilter = new ComboBox();
+            comboBoxSort = new ComboBox();
             tableLayoutPanel3 = new TableLayoutPanel();
             button2 = new Button();
             button3 = new Button();
@@ -95,10 +95,13 @@
             // pictureBox1
             // 
             pictureBox1.Dock = DockStyle.Fill;
+            pictureBox1.ErrorImage = Properties.Resources.Icon;
+            pictureBox1.Image = Properties.Resources.Icon;
             pictureBox1.Location = new Point(3, 3);
             pictureBox1.Name = "pictureBox1";
             tableLayoutPanel1.SetRowSpan(pictureBox1, 2);
             pictureBox1.Size = new Size(64, 64);
+            pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
             pictureBox1.TabIndex = 0;
             pictureBox1.TabStop = false;
             // 
@@ -127,7 +130,7 @@
             // button1
             // 
             button1.Anchor = AnchorStyles.Right;
-            button1.BackColor = Color.RosyBrown;
+            button1.BackColor = Color.MediumSpringGreen;
             button1.FlatStyle = FlatStyle.Flat;
             button1.Location = new Point(1122, 38);
             button1.Margin = new Padding(3, 3, 7, 3);
@@ -154,9 +157,9 @@
             tableLayoutPanel2.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25F));
             tableLayoutPanel2.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25F));
             tableLayoutPanel2.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 25F));
-            tableLayoutPanel2.Controls.Add(textBox1, 0, 0);
-            tableLayoutPanel2.Controls.Add(comboBox2, 3, 0);
-            tableLayoutPanel2.Controls.Add(comboBox1, 2, 0);
+            tableLayoutPanel2.Controls.Add(textBoxSearch, 0, 0);
+            tableLayoutPanel2.Controls.Add(comboBoxFilter, 3, 0);
+            tableLayoutPanel2.Controls.Add(comboBoxSort, 2, 0);
             tableLayoutPanel2.Controls.Add(tableLayoutPanel3, 0, 1);
             tableLayoutPanel2.Dock = DockStyle.Fill;
             tableLayoutPanel2.Font = new Font("Times New Roman", 14F, FontStyle.Regular, GraphicsUnit.Point, 204);
@@ -168,38 +171,39 @@
             tableLayoutPanel2.Size = new Size(1196, 82);
             tableLayoutPanel2.TabIndex = 0;
             // 
-            // textBox1
+            // textBoxSearch
             // 
-            textBox1.Anchor = AnchorStyles.Left | AnchorStyles.Right;
-            tableLayoutPanel2.SetColumnSpan(textBox1, 2);
-            textBox1.Location = new Point(7, 6);
-            textBox1.Margin = new Padding(7, 0, 7, 0);
-            textBox1.Name = "textBox1";
-            textBox1.PlaceholderText = "Поиск...";
-            textBox1.Size = new Size(584, 29);
-            textBox1.TabIndex = 0;
+            textBoxSearch.Anchor = AnchorStyles.Left | AnchorStyles.Right;
+            tableLayoutPanel2.SetColumnSpan(textBoxSearch, 2);
+            textBoxSearch.Location = new Point(7, 6);
+            textBoxSearch.Margin = new Padding(7, 0, 7, 0);
+            textBoxSearch.Name = "textBoxSearch";
+            textBoxSearch.PlaceholderText = "Поиск...";
+            textBoxSearch.Size = new Size(584, 29);
+            textBoxSearch.TabIndex = 0;
+            textBoxSearch.TextChanged += textBoxSearch_TextChanged;
             // 
-            // comboBox2
+            // comboBoxFilter
             // 
-            comboBox2.Anchor = AnchorStyles.Left | AnchorStyles.Right;
-            comboBox2.FormattingEnabled = true;
-            comboBox2.Location = new Point(904, 9);
-            comboBox2.Margin = new Padding(7, 0, 7, 0);
-            comboBox2.Name = "comboBox2";
-            comboBox2.Size = new Size(285, 29);
-            comboBox2.TabIndex = 2;
+            comboBoxFilter.Anchor = AnchorStyles.Left | AnchorStyles.Right;
+            comboBoxFilter.FormattingEnabled = true;
+            comboBoxFilter.Location = new Point(904, 9);
+            comboBoxFilter.Margin = new Padding(7, 0, 7, 0);
+            comboBoxFilter.Name = "comboBoxFilter";
+            comboBoxFilter.Size = new Size(285, 29);
+            comboBoxFilter.TabIndex = 2;
             // 
-            // comboBox1
+            // comboBoxSort
             // 
-            comboBox1.Anchor = AnchorStyles.Left | AnchorStyles.Right;
-            comboBox1.FlatStyle = FlatStyle.System;
-            comboBox1.Font = new Font("Times New Roman", 14F, FontStyle.Regular, GraphicsUnit.Point, 204);
-            comboBox1.FormattingEnabled = true;
-            comboBox1.Location = new Point(605, 6);
-            comboBox1.Margin = new Padding(7, 0, 7, 0);
-            comboBox1.Name = "comboBox1";
-            comboBox1.Size = new Size(285, 29);
-            comboBox1.TabIndex = 1;
+            comboBoxSort.Anchor = AnchorStyles.Left | AnchorStyles.Right;
+            comboBoxSort.FlatStyle = FlatStyle.System;
+            comboBoxSort.Font = new Font("Times New Roman", 14F, FontStyle.Regular, GraphicsUnit.Point, 204);
+            comboBoxSort.FormattingEnabled = true;
+            comboBoxSort.Location = new Point(605, 6);
+            comboBoxSort.Margin = new Padding(7, 0, 7, 0);
+            comboBoxSort.Name = "comboBoxSort";
+            comboBoxSort.Size = new Size(285, 29);
+            comboBoxSort.TabIndex = 1;
             // 
             // tableLayoutPanel3
             // 
@@ -224,7 +228,7 @@
             // button2
             // 
             button2.Anchor = AnchorStyles.Left | AnchorStyles.Right;
-            button2.BackColor = Color.RosyBrown;
+            button2.BackColor = Color.MediumSpringGreen;
             button2.FlatStyle = FlatStyle.Flat;
             button2.Location = new Point(7, 6);
             button2.Margin = new Padding(7, 0, 7, 0);
@@ -237,7 +241,7 @@
             // button3
             // 
             button3.Anchor = AnchorStyles.Left | AnchorStyles.Right;
-            button3.BackColor = Color.RosyBrown;
+            button3.BackColor = Color.MediumSpringGreen;
             button3.FlatStyle = FlatStyle.Flat;
             button3.Location = new Point(206, 6);
             button3.Margin = new Padding(7, 0, 7, 0);
@@ -250,7 +254,7 @@
             // button4
             // 
             button4.Anchor = AnchorStyles.Left | AnchorStyles.Right;
-            button4.BackColor = Color.RosyBrown;
+            button4.BackColor = Color.MediumSpringGreen;
             button4.FlatStyle = FlatStyle.Flat;
             button4.Location = new Point(405, 6);
             button4.Margin = new Padding(7, 0, 7, 0);
@@ -265,9 +269,10 @@
             flowLayoutPanel1.AutoScroll = true;
             flowLayoutPanel1.Dock = DockStyle.Fill;
             flowLayoutPanel1.FlowDirection = FlowDirection.TopDown;
-            flowLayoutPanel1.Location = new Point(3, 183);
+            flowLayoutPanel1.Location = new Point(7, 183);
+            flowLayoutPanel1.Margin = new Padding(7, 3, 7, 3);
             flowLayoutPanel1.Name = "flowLayoutPanel1";
-            flowLayoutPanel1.Size = new Size(1198, 375);
+            flowLayoutPanel1.Size = new Size(1190, 375);
             flowLayoutPanel1.TabIndex = 2;
             flowLayoutPanel1.WrapContents = false;
             // 
@@ -285,6 +290,7 @@
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Form1";
             WindowState = FormWindowState.Maximized;
+            Resize += CatalogForm_Resize;
             tableLayoutPanelMain.ResumeLayout(false);
             tableLayoutPanel1.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
@@ -305,9 +311,9 @@
         private Button button1;
         private Panel panel1;
         private TableLayoutPanel tableLayoutPanel2;
-        private TextBox textBox1;
-        private ComboBox comboBox1;
-        private ComboBox comboBox2;
+        private TextBox textBoxSearch;
+        private ComboBox comboBoxSort;
+        private ComboBox comboBoxFilter;
         private TableLayoutPanel tableLayoutPanel3;
         private Button button2;
         private Button button3;

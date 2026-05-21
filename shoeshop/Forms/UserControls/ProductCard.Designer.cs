@@ -92,7 +92,7 @@
             tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Absolute, 20F));
             tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Absolute, 20F));
             tableLayoutPanel1.RowStyles.Add(new RowStyle(SizeType.Absolute, 20F));
-            tableLayoutPanel1.Size = new Size(1198, 138);
+            tableLayoutPanel1.Size = new Size(1200, 145);
             tableLayoutPanel1.TabIndex = 0;
             // 
             // pictureBoxProductPhoto
@@ -101,7 +101,7 @@
             pictureBoxProductPhoto.Location = new Point(3, 3);
             pictureBoxProductPhoto.Name = "pictureBoxProductPhoto";
             tableLayoutPanel1.SetRowSpan(pictureBoxProductPhoto, 7);
-            pictureBoxProductPhoto.Size = new Size(134, 134);
+            pictureBoxProductPhoto.Size = new Size(134, 139);
             pictureBoxProductPhoto.SizeMode = PictureBoxSizeMode.Zoom;
             pictureBoxProductPhoto.TabIndex = 7;
             pictureBoxProductPhoto.TabStop = false;
@@ -305,9 +305,9 @@
             flowLayoutPanelCount.AutoSize = true;
             flowLayoutPanelCount.Controls.Add(labelCountTitle);
             flowLayoutPanelCount.Controls.Add(labelCount);
-            flowLayoutPanelCount.Location = new Point(143, 123);
+            flowLayoutPanelCount.Location = new Point(143, 125);
             flowLayoutPanelCount.Name = "flowLayoutPanelCount";
-            flowLayoutPanelCount.Size = new Size(154, 14);
+            flowLayoutPanelCount.Size = new Size(154, 15);
             flowLayoutPanelCount.TabIndex = 14;
             // 
             // labelCountTitle
@@ -336,10 +336,10 @@
             panelDiscount.AutoSizeMode = AutoSizeMode.GrowAndShrink;
             panelDiscount.Controls.Add(labelDiscount);
             panelDiscount.Dock = DockStyle.Fill;
-            panelDiscount.Location = new Point(1131, 3);
+            panelDiscount.Location = new Point(1133, 3);
             panelDiscount.Name = "panelDiscount";
             tableLayoutPanel1.SetRowSpan(panelDiscount, 7);
-            panelDiscount.Size = new Size(64, 134);
+            panelDiscount.Size = new Size(64, 139);
             panelDiscount.TabIndex = 15;
             // 
             // labelDiscount
@@ -348,7 +348,7 @@
             labelDiscount.Font = new Font("Times New Roman", 9.75F);
             labelDiscount.Location = new Point(0, 0);
             labelDiscount.Name = "labelDiscount";
-            labelDiscount.Size = new Size(64, 134);
+            labelDiscount.Size = new Size(64, 139);
             labelDiscount.TabIndex = 0;
             labelDiscount.TextAlign = ContentAlignment.MiddleCenter;
             // 
@@ -356,12 +356,13 @@
             // 
             AutoScaleDimensions = new SizeF(10F, 21F);
             AutoScaleMode = AutoScaleMode.Font;
+            BackColor = Color.Chartreuse;
             BorderStyle = BorderStyle.FixedSingle;
             Controls.Add(tableLayoutPanel1);
             Font = new Font("Times New Roman", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 204);
             Margin = new Padding(4);
             Name = "ProductCard";
-            Size = new Size(1198, 138);
+            Size = new Size(1200, 145);
             tableLayoutPanel1.ResumeLayout(false);
             tableLayoutPanel1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBoxProductPhoto).EndInit();

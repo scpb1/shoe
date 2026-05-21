@@ -33,8 +33,10 @@ namespace shoeshop
             labelUnit.Text =
                 _row["unit"].ToString();
 
-            labelCount.Text =
-                _row["unit"].ToString();
+            int count =
+                Convert.ToInt32(_row["count"]);
+
+            labelCount.Text = count.ToString();
 
             decimal basePrice =
                 Convert.ToDecimal(_row["price"]);
@@ -47,10 +49,14 @@ namespace shoeshop
 
             labelDiscount.Text = $"{discount}%";
 
+            if (discount >= 15)
+                this.BackColor = ColorTranslator.FromHtml("#2E8B57");
+
+            if (count == 0)
+                this.BackColor = Color.LightBlue;
+
             if (discount == 0)
             {
-
-
                 labelDiscountPrice.Text = "";
             }
             else
