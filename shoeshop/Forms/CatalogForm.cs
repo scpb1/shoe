@@ -1,4 +1,5 @@
 using Npgsql;
+using shoeshop.Forms;
 using shoeshop.Services;
 using System.Data;
 using System.Text;
@@ -8,6 +9,9 @@ namespace shoeshop
     public partial class CatalogForm : Form
     {
         private System.Windows.Forms.Timer seacrchTimer;
+
+        private DataRow _selectedRow = null;
+        private ProductCard _selectedCard = null;
 
         public CatalogForm()
         {
@@ -19,6 +23,10 @@ namespace shoeshop
 
             comboBoxSort.SelectedIndexChanged += comboBoxSort_SelectedIndexChanged;
             comboBoxFilter.SelectedIndexChanged += comboBoxFilter_SelectedIndexChanged;
+
+            button2.Click += buttonAdd_Click;    // Добавить
+            button3.Click += buttonEdit_Click;   // Изменить
+            button4.Click += buttonDelete_Click;
 
             LoadDetails();
 
@@ -61,11 +69,13 @@ namespace shoeshop
 
         private void LoadData()
         {
+            _selectedRow = null;
+            _selectedCard = null;
+
             if (textBoxSearch == null || comboBoxFilter == null || comboBoxSort == null) return;
 
             flowLayoutPanel1.SuspendLayout();
             flowLayoutPanel1.Controls.Clear();
-            flowLayoutPanel1.Invalidate();
 
             int targetWidth = CalculateCardWidth();
 
@@ -98,10 +108,21 @@ namespace shoeshop
 
             foreach (DataRow row in dt.Rows)
             {
-                ProductCard card =
-                new ProductCard(row);
-
+                ProductCard card = new ProductCard(row);
                 card.Width = targetWidth;
+
+                // Подписываемся на клик по карточке, чтобы её выделить
+                card.Click += (s, ev) => { SelectCard(card, row); };
+
+                // Подписываемся также на клики внутренних элементов карточки, чтобы клик не "терялся"
+                foreach (Control innerCtrl in card.Controls)
+                {
+                    innerCtrl.Click += (s, ev) => { SelectCard(card, row); };
+                    foreach (Control deepCtrl in innerCtrl.Controls) // для вложенных FlowLayoutPanel
+                    {
+                        deepCtrl.Click += (s, ev) => { SelectCard(card, row); };
+                    }
+                }
 
                 flowLayoutPanel1.Controls.Add(card);
             }
@@ -155,6 +176,99 @@ namespace shoeshop
         private void comboBoxFilter_SelectedIndexChanged(object sender, EventArgs e)
         {
             LoadData();
+        }
+
+        private void SelectCard(ProductCard card, DataRow row)
+        {
+            // Убираем рамку у старой карточки
+            if (_selectedCard != null)
+            {
+                _selectedCard.BorderStyle = BorderStyle.None;
+                _selectedCard.BackColor = Color.Red; // Сбрасываем фоновый цвет выделения
+            }
+
+            // Выделяем новую карточку
+            _selectedCard = card;
+            _selectedRow = row;
+
+            _selectedCard.BorderStyle = BorderStyle.Fixed3D;
+            _selectedCard.BackColor = Color.LightGray; // Визуальный фокус выделения
+        }
+
+        private void buttonAdd_Click(object sender, EventArgs e)
+        {
+            using (var editForm = new ProductEditForm())
+            {
+                if (editForm.ShowDialog() == DialogResult.OK)
+                {
+                    LoadData(); // Перезагружаем каталог после успешного добавления
+                }
+            }
+        }
+
+        private void buttonEdit_Click(object sender, EventArgs e)
+        {
+            if (_selectedRow == null)
+            {
+                MessageService.ShowError("Пожалуйста, выберите товар из списка для редактирования!");
+                return;
+            }
+
+            using (var editForm = new ProductEditForm(_selectedRow))
+            {
+                if (editForm.ShowDialog() == DialogResult.OK)
+                {
+                    LoadData(); // Обновляем данные на экране
+                }
+            }
+        }
+
+        private void buttonDelete_Click(object sender, EventArgs e)
+        {
+            if (_selectedRow == null)
+            {
+                MessageService.ShowError("Пожалуйста, выберите товар для удаления!");
+                return;
+            }
+
+            var dialogResult = MessageBox.Show(
+                $"Вы уверены, что хотите удалить товар с артикулом {_selectedRow["article"]}?",
+                "Удаление товара",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Warning);
+
+            if (dialogResult == DialogResult.Yes)
+            {
+                try
+                {
+                    var sql = "DELETE FROM products WHERE article = @article";
+                    NpgsqlParameter[] parameters = { new NpgsqlParameter("@article", _selectedRow["article"].ToString()) };
+
+                    int result = DatabaseManager.ExecuteNonQuery(sql, parameters);
+                    if (result == 1)
+                    {
+                        // Если у удаляемого товара была картинка, стираем её файл с диска
+                        string imgName = _selectedRow["photo"]?.ToString();
+                        if (!string.IsNullOrEmpty(imgName))
+                        {
+                            string path = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Res", imgName);
+                            if (File.Exists(path))
+                            {
+                                GC.Collect();
+                                GC.WaitForPendingFinalizers();
+                                File.Delete(path);
+                            }
+                        }
+
+                        MessageService.ShowInfo("Товар успешно удален!");
+                        LoadData();
+                    }
+                }
+                catch (Exception ex)
+                {
+                    MessageService.ShowError($"Не удалось удалить товар: {ex.Message}");
+                }
+            }
         }
     }
 }

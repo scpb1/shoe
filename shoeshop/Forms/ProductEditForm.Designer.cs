@@ -33,16 +33,15 @@
             labelCategoryTitle = new Label();
             label4 = new Label();
             labelNameTitle = new Label();
-            textBox1 = new TextBox();
-            textBox2 = new TextBox();
-            textBox4 = new TextBox();
-            comboBox1 = new ComboBox();
-            comboBox2 = new ComboBox();
-            comboBox3 = new ComboBox();
-            comboBox4 = new ComboBox();
-            numericUpDown1 = new NumericUpDown();
-            numericUpDown2 = new NumericUpDown();
-            numericUpDown3 = new NumericUpDown();
+            textBoxArticle = new TextBox();
+            textBoxName = new TextBox();
+            textBoxDescription = new TextBox();
+            comboBoxCategory = new ComboBox();
+            comboBoxSupplier = new ComboBox();
+            comboBoxMaker = new ComboBox();
+            comboBoxUnit = new ComboBox();
+            numericUpDownCount = new NumericUpDown();
+            numericUpDownDiscount = new NumericUpDown();
             label5 = new Label();
             label6 = new Label();
             label7 = new Label();
@@ -51,10 +50,14 @@
             label9 = new Label();
             panel1 = new Panel();
             pictureBox1 = new PictureBox();
+            textBoxPrice = new TextBox();
+            button1 = new Button();
+            button2 = new Button();
+            button3 = new Button();
+            button4 = new Button();
             tableLayoutPanelMain.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)numericUpDown1).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)numericUpDown2).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)numericUpDown3).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)numericUpDownCount).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)numericUpDownDiscount).BeginInit();
             panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
             SuspendLayout();
@@ -73,16 +76,15 @@
             tableLayoutPanelMain.Controls.Add(labelCategoryTitle, 3, 5);
             tableLayoutPanelMain.Controls.Add(label4, 3, 7);
             tableLayoutPanelMain.Controls.Add(labelNameTitle, 3, 3);
-            tableLayoutPanelMain.Controls.Add(textBox1, 3, 2);
-            tableLayoutPanelMain.Controls.Add(textBox2, 3, 4);
-            tableLayoutPanelMain.Controls.Add(textBox4, 3, 8);
-            tableLayoutPanelMain.Controls.Add(comboBox1, 3, 6);
-            tableLayoutPanelMain.Controls.Add(comboBox2, 5, 2);
-            tableLayoutPanelMain.Controls.Add(comboBox3, 5, 4);
-            tableLayoutPanelMain.Controls.Add(comboBox4, 5, 10);
-            tableLayoutPanelMain.Controls.Add(numericUpDown1, 5, 12);
-            tableLayoutPanelMain.Controls.Add(numericUpDown2, 5, 8);
-            tableLayoutPanelMain.Controls.Add(numericUpDown3, 5, 6);
+            tableLayoutPanelMain.Controls.Add(textBoxArticle, 3, 2);
+            tableLayoutPanelMain.Controls.Add(textBoxName, 3, 4);
+            tableLayoutPanelMain.Controls.Add(textBoxDescription, 3, 8);
+            tableLayoutPanelMain.Controls.Add(comboBoxCategory, 3, 6);
+            tableLayoutPanelMain.Controls.Add(comboBoxSupplier, 5, 2);
+            tableLayoutPanelMain.Controls.Add(comboBoxMaker, 5, 4);
+            tableLayoutPanelMain.Controls.Add(comboBoxUnit, 5, 10);
+            tableLayoutPanelMain.Controls.Add(numericUpDownCount, 5, 12);
+            tableLayoutPanelMain.Controls.Add(numericUpDownDiscount, 5, 8);
             tableLayoutPanelMain.Controls.Add(label5, 5, 1);
             tableLayoutPanelMain.Controls.Add(label6, 5, 3);
             tableLayoutPanelMain.Controls.Add(label7, 5, 5);
@@ -90,6 +92,11 @@
             tableLayoutPanelMain.Controls.Add(label10, 5, 11);
             tableLayoutPanelMain.Controls.Add(label9, 5, 9);
             tableLayoutPanelMain.Controls.Add(panel1, 1, 2);
+            tableLayoutPanelMain.Controls.Add(textBoxPrice, 5, 6);
+            tableLayoutPanelMain.Controls.Add(button1, 1, 12);
+            tableLayoutPanelMain.Controls.Add(button2, 1, 11);
+            tableLayoutPanelMain.Controls.Add(button3, 1, 7);
+            tableLayoutPanelMain.Controls.Add(button4, 1, 8);
             tableLayoutPanelMain.Dock = DockStyle.Fill;
             tableLayoutPanelMain.Location = new Point(0, 0);
             tableLayoutPanelMain.Margin = new Padding(4);
@@ -152,91 +159,89 @@
             labelNameTitle.TabIndex = 1;
             labelNameTitle.Text = "Название:";
             // 
-            // textBox1
+            // textBoxArticle
             // 
-            textBox1.Dock = DockStyle.Fill;
-            textBox1.Location = new Point(195, 39);
-            textBox1.Name = "textBox1";
-            textBox1.Size = new Size(294, 26);
-            textBox1.TabIndex = 10;
+            textBoxArticle.Dock = DockStyle.Fill;
+            textBoxArticle.Location = new Point(195, 39);
+            textBoxArticle.Name = "textBoxArticle";
+            textBoxArticle.Size = new Size(294, 26);
+            textBoxArticle.TabIndex = 10;
             // 
-            // textBox2
+            // textBoxName
             // 
-            textBox2.Dock = DockStyle.Fill;
-            textBox2.Location = new Point(195, 99);
-            textBox2.Name = "textBox2";
-            textBox2.Size = new Size(294, 26);
-            textBox2.TabIndex = 11;
+            textBoxName.Dock = DockStyle.Fill;
+            textBoxName.Location = new Point(195, 99);
+            textBoxName.Name = "textBoxName";
+            textBoxName.Size = new Size(294, 26);
+            textBoxName.TabIndex = 11;
             // 
-            // textBox4
+            // textBoxDescription
             // 
-            textBox4.Dock = DockStyle.Fill;
-            textBox4.Location = new Point(195, 219);
-            textBox4.Multiline = true;
-            textBox4.Name = "textBox4";
-            tableLayoutPanelMain.SetRowSpan(textBox4, 5);
-            textBox4.Size = new Size(294, 144);
-            textBox4.TabIndex = 13;
+            textBoxDescription.Dock = DockStyle.Fill;
+            textBoxDescription.Location = new Point(195, 219);
+            textBoxDescription.Multiline = true;
+            textBoxDescription.Name = "textBoxDescription";
+            tableLayoutPanelMain.SetRowSpan(textBoxDescription, 5);
+            textBoxDescription.Size = new Size(294, 144);
+            textBoxDescription.TabIndex = 13;
             // 
-            // comboBox1
+            // comboBoxCategory
             // 
-            comboBox1.Dock = DockStyle.Fill;
-            comboBox1.FormattingEnabled = true;
-            comboBox1.Location = new Point(195, 159);
-            comboBox1.Name = "comboBox1";
-            comboBox1.Size = new Size(294, 27);
-            comboBox1.TabIndex = 14;
+            comboBoxCategory.Dock = DockStyle.Fill;
+            comboBoxCategory.FormattingEnabled = true;
+            comboBoxCategory.Location = new Point(195, 159);
+            comboBoxCategory.Name = "comboBoxCategory";
+            comboBoxCategory.Size = new Size(294, 27);
+            comboBoxCategory.TabIndex = 14;
             // 
-            // comboBox2
+            // comboBoxSupplier
             // 
-            comboBox2.Dock = DockStyle.Fill;
-            comboBox2.FormattingEnabled = true;
-            comboBox2.Location = new Point(515, 39);
-            comboBox2.Name = "comboBox2";
-            comboBox2.Size = new Size(194, 27);
-            comboBox2.TabIndex = 15;
+            comboBoxSupplier.Dock = DockStyle.Fill;
+            comboBoxSupplier.FormattingEnabled = true;
+            comboBoxSupplier.Location = new Point(515, 39);
+            comboBoxSupplier.Name = "comboBoxSupplier";
+            comboBoxSupplier.Size = new Size(194, 27);
+            comboBoxSupplier.TabIndex = 15;
             // 
-            // comboBox3
+            // comboBoxMaker
             // 
-            comboBox3.Dock = DockStyle.Fill;
-            comboBox3.FormattingEnabled = true;
-            comboBox3.Location = new Point(515, 99);
-            comboBox3.Name = "comboBox3";
-            comboBox3.Size = new Size(194, 27);
-            comboBox3.TabIndex = 16;
+            comboBoxMaker.Dock = DockStyle.Fill;
+            comboBoxMaker.FormattingEnabled = true;
+            comboBoxMaker.Location = new Point(515, 99);
+            comboBoxMaker.Name = "comboBoxMaker";
+            comboBoxMaker.Size = new Size(194, 27);
+            comboBoxMaker.TabIndex = 16;
             // 
-            // comboBox4
+            // comboBoxUnit
             // 
-            comboBox4.Dock = DockStyle.Fill;
-            comboBox4.FormattingEnabled = true;
-            comboBox4.Location = new Point(515, 279);
-            comboBox4.Name = "comboBox4";
-            comboBox4.Size = new Size(194, 27);
-            comboBox4.TabIndex = 17;
+            comboBoxUnit.Dock = DockStyle.Fill;
+            comboBoxUnit.FormattingEnabled = true;
+            comboBoxUnit.Location = new Point(515, 279);
+            comboBoxUnit.Name = "comboBoxUnit";
+            comboBoxUnit.Size = new Size(194, 27);
+            comboBoxUnit.TabIndex = 17;
             // 
-            // numericUpDown1
+            // numericUpDownCount
             // 
-            numericUpDown1.Anchor = AnchorStyles.Left;
-            numericUpDown1.Location = new Point(515, 339);
-            numericUpDown1.Name = "numericUpDown1";
-            numericUpDown1.Size = new Size(120, 26);
-            numericUpDown1.TabIndex = 18;
+            numericUpDownCount.Anchor = AnchorStyles.Left;
+            numericUpDownCount.Location = new Point(515, 339);
+            numericUpDownCount.Maximum = new decimal(new int[] { 1000000, 0, 0, 0 });
+            numericUpDownCount.Name = "numericUpDownCount";
+            numericUpDownCount.Size = new Size(120, 26);
+            numericUpDownCount.TabIndex = 18;
             // 
-            // numericUpDown2
+            // numericUpDownDiscount
             // 
-            numericUpDown2.Anchor = AnchorStyles.Left;
-            numericUpDown2.Location = new Point(515, 219);
-            numericUpDown2.Name = "numericUpDown2";
-            numericUpDown2.Size = new Size(120, 26);
-            numericUpDown2.TabIndex = 19;
-            // 
-            // numericUpDown3
-            // 
-            numericUpDown3.Anchor = AnchorStyles.Left;
-            numericUpDown3.Location = new Point(515, 159);
-            numericUpDown3.Name = "numericUpDown3";
-            numericUpDown3.Size = new Size(120, 26);
-            numericUpDown3.TabIndex = 20;
+            numericUpDownDiscount.Anchor = AnchorStyles.Left;
+            numericUpDownDiscount.DecimalPlaces = 2;
+            numericUpDownDiscount.Increment = new decimal(new int[] { 11, 0, 0, 65536 });
+            numericUpDownDiscount.Location = new Point(515, 219);
+            numericUpDownDiscount.Maximum = new decimal(new int[] { 9999999, 0, 0, 131072 });
+            numericUpDownDiscount.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
+            numericUpDownDiscount.Name = "numericUpDownDiscount";
+            numericUpDownDiscount.Size = new Size(120, 26);
+            numericUpDownDiscount.TabIndex = 19;
+            numericUpDownDiscount.Value = new decimal(new int[] { 1, 0, 0, 0 });
             // 
             // label5
             // 
@@ -310,7 +315,6 @@
             tableLayoutPanelMain.SetRowSpan(panel1, 5);
             panel1.Size = new Size(150, 150);
             panel1.TabIndex = 22;
-            panel1.Paint += panel1_Paint;
             // 
             // pictureBox1
             // 
@@ -323,6 +327,62 @@
             pictureBox1.SizeMode = PictureBoxSizeMode.Zoom;
             pictureBox1.TabIndex = 0;
             pictureBox1.TabStop = false;
+            // 
+            // textBoxPrice
+            // 
+            textBoxPrice.Dock = DockStyle.Fill;
+            textBoxPrice.Location = new Point(515, 159);
+            textBoxPrice.Name = "textBoxPrice";
+            textBoxPrice.Size = new Size(194, 26);
+            textBoxPrice.TabIndex = 23;
+            // 
+            // button1
+            // 
+            button1.Dock = DockStyle.Fill;
+            button1.Location = new Point(22, 339);
+            button1.Margin = new Padding(0, 3, 0, 0);
+            button1.Name = "button1";
+            button1.Size = new Size(150, 27);
+            button1.TabIndex = 24;
+            button1.Text = "Отмена";
+            button1.UseVisualStyleBackColor = true;
+            button1.Click += button1_Click;
+            // 
+            // button2
+            // 
+            button2.Dock = DockStyle.Fill;
+            button2.Location = new Point(22, 306);
+            button2.Margin = new Padding(0, 0, 0, 3);
+            button2.Name = "button2";
+            button2.Size = new Size(150, 27);
+            button2.TabIndex = 25;
+            button2.Text = "Сохранить";
+            button2.UseVisualStyleBackColor = true;
+            button2.Click += button2_Click;
+            // 
+            // button3
+            // 
+            button3.Dock = DockStyle.Fill;
+            button3.Location = new Point(22, 189);
+            button3.Margin = new Padding(0, 3, 0, 0);
+            button3.Name = "button3";
+            button3.Size = new Size(150, 27);
+            button3.TabIndex = 26;
+            button3.Text = "Выбрать фото...";
+            button3.UseVisualStyleBackColor = true;
+            button3.Click += button3_Click;
+            // 
+            // button4
+            // 
+            button4.Dock = DockStyle.Fill;
+            button4.Location = new Point(22, 219);
+            button4.Margin = new Padding(0, 3, 0, 0);
+            button4.Name = "button4";
+            button4.Size = new Size(150, 27);
+            button4.TabIndex = 27;
+            button4.Text = "Удалить фото";
+            button4.UseVisualStyleBackColor = true;
+            button4.Click += button4_Click;
             // 
             // ProductEditForm
             // 
@@ -340,9 +400,8 @@
             Text = "Изменение товара";
             tableLayoutPanelMain.ResumeLayout(false);
             tableLayoutPanelMain.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)numericUpDown1).EndInit();
-            ((System.ComponentModel.ISupportInitialize)numericUpDown2).EndInit();
-            ((System.ComponentModel.ISupportInitialize)numericUpDown3).EndInit();
+            ((System.ComponentModel.ISupportInitialize)numericUpDownCount).EndInit();
+            ((System.ComponentModel.ISupportInitialize)numericUpDownDiscount).EndInit();
             panel1.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
             ResumeLayout(false);
@@ -361,17 +420,21 @@
         private Label label8;
         private Label label9;
         private Label label10;
-        private TextBox textBox1;
-        private TextBox textBox2;
-        private TextBox textBox4;
-        private ComboBox comboBox1;
-        private ComboBox comboBox2;
-        private ComboBox comboBox3;
-        private ComboBox comboBox4;
-        private NumericUpDown numericUpDown1;
-        private NumericUpDown numericUpDown2;
-        private NumericUpDown numericUpDown3;
+        private TextBox textBoxArticle;
+        private TextBox textBoxName;
+        private TextBox textBoxDescription;
+        private ComboBox comboBoxCategory;
+        private ComboBox comboBoxSupplier;
+        private ComboBox comboBoxMaker;
+        private ComboBox comboBoxUnit;
+        private NumericUpDown numericUpDownCount;
+        private NumericUpDown numericUpDownDiscount;
         private Panel panel1;
         private PictureBox pictureBox1;
+        private TextBox textBoxPrice;
+        private Button button1;
+        private Button button2;
+        private Button button3;
+        private Button button4;
     }
 }

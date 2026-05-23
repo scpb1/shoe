@@ -9,6 +9,12 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Content Include="icon.ico" />
+    <Content Include="Res\Icon.ico" />
+    <Content Include="Res\Значок4.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
     <PackageReference Include="Npgsql" Version="10.0.2" />
   </ItemGroup>
 

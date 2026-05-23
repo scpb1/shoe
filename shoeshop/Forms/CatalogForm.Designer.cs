@@ -285,7 +285,7 @@
             Controls.Add(tableLayoutPanelMain);
             Font = new Font("Times New Roman", 14.25F, FontStyle.Regular, GraphicsUnit.Point, 204);
             Margin = new Padding(4);
-            MinimumSize = new Size(1210, 600);
+            MinimumSize = new Size(800, 600);
             Name = "CatalogForm";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Form1";

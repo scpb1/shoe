@@ -11,8 +11,6 @@ namespace shoeshop
 
             _row = row;
 
-
-
             LoadData();
         }
 
@@ -66,8 +64,6 @@ namespace shoeshop
 
             LoadImage();
 
-
-
         }
 
         private void CalculateDiscount(decimal basePrice, decimal discount)
@@ -83,7 +79,6 @@ namespace shoeshop
                 new Font(
                     labelBasePrice.Font,
                     FontStyle.Strikeout);
-
         }
 
         private void LoadImage()
@@ -96,8 +91,10 @@ namespace shoeshop
                 if (!string.IsNullOrWhiteSpace(imagePath) &&
                     File.Exists(imagePath))
                 {
-                    pictureBoxProductPhoto.Image =
-                    Image.FromFile(imagePath);
+                    using (var ms = new MemoryStream(File.ReadAllBytes(imagePath)))
+                    {
+                        pictureBoxProductPhoto.Image = Image.FromStream(ms);
+                    }
                 }
                 else
                 {
@@ -113,7 +110,5 @@ namespace shoeshop
                 MessageBox.Show(ex.Message);
             }
         }
-
-
     }
 }
